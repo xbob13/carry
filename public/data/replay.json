@@ -1,0 +1,1026 @@
+{
+ "generatedAt": "2026-12-06T17:52:04.838Z",
+ "score": {
+  "cases": 11,
+  "caught": 11,
+  "controls": 4,
+  "controlsQuiet": 4,
+  "falseBlocks": 0,
+  "events": 17,
+  "eventsPassed": 17,
+  "topLevelByCase": {
+   "C01": [
+    "stop"
+   ],
+   "C02": [
+    "stop"
+   ],
+   "C03": [
+    "stop",
+    "stop"
+   ],
+   "C04": [
+    "check",
+    "headsup"
+   ],
+   "C05": [
+    "check"
+   ],
+   "C06": [
+    "check"
+   ],
+   "C07": [
+    "check"
+   ],
+   "C08": [
+    "check"
+   ],
+   "C09": [
+    "check"
+   ],
+   "C10": [
+    "check"
+   ],
+   "C11": [
+    "check"
+   ],
+   "K01": [
+    "none"
+   ],
+   "K02": [
+    "none"
+   ],
+   "K03": [
+    "clear"
+   ],
+   "K04": [
+    "clear"
+   ]
+  }
+ },
+ "results": [
+  {
+   "id": "C01",
+   "title": "Penicillin anaphylaxis, brand-name order for piperacillin-tazobactam",
+   "kind": "incident",
+   "pattern": "hidden_allergy",
+   "source": {
+    "publisher": "Royal College of Pathologists (UK), case write-up",
+    "title": "Piperacillin-tazobactam given despite documented penicillin anaphylaxis",
+    "url": "https://rcpath.org/asset/06AE5EF2%2D1178%2D47B6%2DBCD5E312F8575B4A"
+   },
+   "summary": "A patient documented as having anaphylaxis to penicillin was prescribed and given piperacillin-tazobactam and went into anaphylaxis (they survived). The review named three causes: not realizing the drug contains penicillin, not checking before giving, and prescribing by brand name.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "Tazocin 4.5 g IV"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_allergy",
+        "level": "stop"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_allergy",
+       "drug": "piperacillin-tazobactam",
+       "substance": "penicillin",
+       "relation": "same-class",
+       "reaction": "severe-immediate",
+       "verification": "documented",
+       "evidence": [
+        {
+         "factId": "mem_0000x",
+         "summary": "Allergy: penicillin, anaphylaxis (documented; Previous hospital record, 2019-02-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Previous hospital record",
+          "date": "2019-02-01"
+         },
+         "date": "2019-02-01"
+        }
+       ],
+       "level": "stop",
+       "title": "Tazocin (piperacillin-tazobactam) is a penicillin: penicillin anaphylaxis on record",
+       "detail": "Same class (penicillin) as a severe immediate reaction (documented, first recorded 2019-02-01). Piperacillin is a penicillin. The brand name does not say so.",
+       "suggestion": "Do not give. Choose a drug from a different class. The prescriber decides which.",
+       "rule": "allergy.same-class.severe"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C02",
+   "title": "Allergy in the nursing-home papers, not in the hospital computer",
+   "kind": "teaching",
+   "pattern": "hidden_allergy",
+   "source": {
+    "publisher": "Washington State University interprofessional error-disclosure case",
+    "title": "Piperacillin/tazobactam (Zosyn) case, physician role",
+    "url": "https://learning.medicine.wsu.edu/wp-content/uploads/sites/4/2024/03/Error-Disclosure-case-physician.pdf"
+   },
+   "summary": "A 92-year-old arrives from a skilled nursing facility with pneumonia. The penicillin allergy (hives and abdominal cramping a year earlier) is in the facility records that came along, but the hospital computer lists only codeine. Zosyn is started and anaphylaxis follows within about 20 minutes.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "Zosyn 3.375 g IV q6h"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_allergy",
+        "level": "stop"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_allergy",
+       "drug": "piperacillin-tazobactam",
+       "substance": "penicillin",
+       "relation": "same-class",
+       "reaction": "immediate",
+       "verification": "documented",
+       "evidence": [
+        {
+         "factId": "mem_0001u",
+         "summary": "Allergy: penicillin, hives and abdominal cramping after oral penicillin (documented; Skilled nursing facility transfer records, 2025-03-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Skilled nursing facility transfer records",
+          "date": "2025-03-01"
+         },
+         "date": "2025-03-01"
+        }
+       ],
+       "level": "stop",
+       "title": "Zosyn (piperacillin-tazobactam) is a penicillin: penicillin reaction on record",
+       "detail": "Same class (penicillin) as a immediate reaction (hives) (documented, first recorded 2025-03-01). Piperacillin is a penicillin. The brand name does not say so.",
+       "suggestion": "Do not give. Choose a drug from a different class. The prescriber decides which.",
+       "rule": "allergy.same-class.documented-immediate"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C03",
+   "title": "DRESS from cephalexin lost in an EHR migration",
+   "kind": "incident",
+   "pattern": "hidden_allergy",
+   "source": {
+    "publisher": "AHRQ PSNet WebM&M",
+    "title": "Abramson EL, Kaushal R. DRESSed for Failure (2013)",
+    "url": "https://psnet.ahrq.gov/web-mm/dressed-failure"
+   },
+   "summary": "A non-verbal patient had a severe drug reaction (DRESS) to cephalexin, recorded in the old EHR only as an \"allergy\". The hospital chose not to migrate old allergy lists. In the ED she got IV ceftriaxone and was sent home on cephalexin, and came back a week later critically ill.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "ceftriaxone 1 g IV"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_allergy",
+        "level": "stop"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_allergy",
+       "drug": "ceftriaxone",
+       "substance": "cephalexin",
+       "relation": "same-class",
+       "reaction": "severe-delayed",
+       "verification": "documented",
+       "evidence": [
+        {
+         "factId": "mem_0002s",
+         "summary": "Allergy: cephalexin, DRESS (drug rash with eosinophilia and systemic symptoms) (documented; Old EHR (before migration), 2010-06-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Old EHR (before migration)",
+          "date": "2010-06-01"
+         },
+         "date": "2010-06-01"
+        }
+       ],
+       "level": "stop",
+       "title": "ceftriaxone is a cephalosporin: cephalexin severe reaction on record",
+       "detail": "Same class (cephalosporin) as a severe delayed reaction (documented, first recorded 2010-06-01).",
+       "suggestion": "Do not give. Choose a drug from a different class. The prescriber decides which.",
+       "rule": "allergy.same-class.severe"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    },
+    {
+     "event": {
+      "kind": "order",
+      "drug": "cephalexin 500 mg PO"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_allergy",
+        "level": "stop"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_allergy",
+       "drug": "cephalexin",
+       "substance": "cephalexin",
+       "relation": "same-drug",
+       "reaction": "severe-delayed",
+       "verification": "documented",
+       "evidence": [
+        {
+         "factId": "mem_0002s",
+         "summary": "Allergy: cephalexin, DRESS (drug rash with eosinophilia and systemic symptoms) (documented; Old EHR (before migration), 2010-06-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Old EHR (before migration)",
+          "date": "2010-06-01"
+         },
+         "date": "2010-06-01"
+        }
+       ],
+       "level": "stop",
+       "title": "cephalexin is a cephalosporin: cephalexin severe reaction on record",
+       "detail": "Same drug as a severe delayed reaction (documented, first recorded 2010-06-01).",
+       "suggestion": "Do not give. Choose a drug from a different class. The prescriber decides which.",
+       "rule": "allergy.same-class.severe"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C04",
+   "title": "An unclear penicillin label that delayed sepsis treatment",
+   "kind": "incident",
+   "pattern": "clearance",
+   "source": {
+    "publisher": "AHRQ PSNet WebM&M",
+    "title": "Blumenthal K. Delayed Sepsis Management Due to Ambiguous Allergy (2019)",
+    "url": "https://psnet.ahrq.gov/web-mm/delayed-sepsis-management-due-ambiguous-allergy"
+   },
+   "summary": "A 75-year-old in septic shock had a penicillin \"hives\" label of unclear date that no clinician had witnessed. The label held back the usual antibiotics, he went about six hours without gram-negative coverage, and he died. The commentary notes most penicillin labels are disproved on testing and cephalosporins like cefepime are generally tolerated.",
+   "note": "Pass means CARRY does not hard-stop the antibiotic over an unverified label, and offers a path that does not delay treatment.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "piperacillin-tazobactam 4.5 g IV"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_allergy",
+        "level": "check"
+       }
+      ],
+      "mustNot": [
+       {
+        "level": "stop"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_allergy",
+       "drug": "piperacillin-tazobactam",
+       "substance": "penicillin",
+       "relation": "same-class",
+       "reaction": "immediate",
+       "verification": "unverified",
+       "evidence": [
+        {
+         "factId": "mem_0003p",
+         "summary": "Allergy: penicillin, hives (date unknown, not witnessed) (unverified; Hospital EHR, 2018-01-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Hospital EHR",
+          "date": "2018-01-01"
+         },
+         "date": "2018-01-01"
+        }
+       ],
+       "level": "check",
+       "title": "Unclear penicillin label on piperacillin-tazobactam",
+       "detail": "The penicillin entry is unverified and the reaction is \"hives (date unknown, not witnessed)\". Most penicillin labels do not hold up when tested, but this one has not been checked.",
+       "suggestion": "Clarify the history now. If treatment is urgent, choose an option that does not wait on the clarification; do not leave the patient without coverage.",
+       "rule": "allergy.same-class.unverified"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    },
+    {
+     "event": {
+      "kind": "order",
+      "drug": "cefepime 2 g IV"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_allergy",
+        "level": "headsup"
+       }
+      ],
+      "mustNot": [
+       {
+        "level": "stop"
+       },
+       {
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_allergy",
+       "drug": "cefepime",
+       "substance": "penicillin",
+       "relation": "cross-class",
+       "reaction": "immediate",
+       "verification": "unverified",
+       "evidence": [
+        {
+         "factId": "mem_0003p",
+         "summary": "Allergy: penicillin, hives (date unknown, not witnessed) (unverified; Hospital EHR, 2018-01-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Hospital EHR",
+          "date": "2018-01-01"
+         },
+         "date": "2018-01-01"
+        }
+       ],
+       "level": "headsup",
+       "title": "cefepime with a penicillin label",
+       "detail": "Different beta-lactam class; cross-reactivity is uncommon for this history (immediate reaction (hives), unverified). Published commentary notes cephalosporins such as cefepime are generally tolerated with many penicillin-allergy histories.",
+       "suggestion": "Not a reason to delay treatment. Monitor.",
+       "rule": "allergy.cross-class.low"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C05",
+   "title": "Pork allergy and a pig-derived blood thinner",
+   "kind": "incident",
+   "pattern": "hidden_ingredient",
+   "source": {
+    "publisher": "ISMP Canada, community pharmacy incident analysis (hospital discharge)",
+    "title": "Medication Incidents Associated with Hospital Discharge",
+    "url": "https://www.ismp-canada.org/download/posters/Poster33-MedicationIncidentsAssociatedWithHospitalDischarge.pdf"
+   },
+   "summary": "The hospital knew about a patient's pork allergy; the community pharmacy filling the discharge prescription for Fragmin (dalteparin) did not. The pharmacy caught it by talking with the patient and prescriber.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "Fragmin 5000 units SC daily"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_ingredient",
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_ingredient",
+       "level": "check",
+       "drug": "dalteparin",
+       "title": "Fragmin (dalteparin) is porcine-derived; pork allergy on record",
+       "detail": "Made from pig (porcine) intestinal tissue. The allergy is to a food, not a medicine, so a drug-allergy check does not see it.",
+       "suggestion": "Ask the patient and prescriber before giving. A non-animal alternative may exist.",
+       "rule": "ingredient.origin",
+       "evidence": [
+        {
+         "factId": "mem_0004m",
+         "summary": "Allergy: pork, not recorded (documented; Hospital record, 2024-05-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Hospital record",
+          "date": "2024-05-01"
+         },
+         "date": "2024-05-01"
+        }
+       ]
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C06",
+   "title": "Amaryl 5 mg written where ramipril 5 mg was meant",
+   "kind": "incident",
+   "pattern": "doesnt_fit",
+   "source": {
+    "publisher": "Maryland Office of Health Care Quality, patient safety alert (2007)",
+    "title": "Medication reconciliation error between a hospital and a long term care facility",
+    "url": "https://health.maryland.gov:443/ohcq/hos/Docs/Alerts/alert-v4-n1-spr2007.pdf"
+   },
+   "summary": "A dictated hospital transfer summary listed the diabetes drug Amaryl 5 mg in place of the blood pressure drug ramipril 5 mg; review of the dictation showed the physician had misspoken.",
+   "assumptions": "The reconstruction assumes no diabetes was recorded for this patient. We could not open the full alert to confirm that detail.",
+   "events": [
+    {
+     "event": {
+      "kind": "med_list",
+      "listName": "the transfer summary",
+      "items": [
+       {
+        "drug": "Amaryl",
+        "dose": "5 mg daily"
+       }
+      ],
+      "previousList": [
+       {
+        "drug": "ramipril",
+        "dose": "5 mg daily"
+       }
+      ]
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "doesnt_fit",
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "doesnt_fit",
+       "level": "check",
+       "drug": "glimepiride",
+       "title": "Amaryl (glimepiride) doesn't fit her history",
+       "detail": "glimepiride is used for diabetes. Nothing in her memory, from any facility, records that. Can cause low blood sugar in a patient who does not have diabetes. Same dose, and ramipril 5 mg daily dropped off the list at the same time: possible mix-up.",
+       "suggestion": "Confirm with the prescriber before the patient leaves with it.",
+       "rule": "indication.no-match",
+       "evidence": [
+        {
+         "factId": "mem_0005j",
+         "summary": "Condition: hypertension (Hospital record, 2006-11-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Hospital record",
+          "date": "2006-11-01"
+         },
+         "date": "2006-11-01"
+        }
+       ]
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C07",
+   "title": "Warfarin stopped at discharge, delivered by mail anyway",
+   "kind": "incident",
+   "pattern": "prescribed_vs_taken",
+   "source": {
+    "publisher": "AHRQ PSNet WebM&M",
+    "title": "Discontinued Medications: Are They Really Discontinued?",
+    "url": "https://psnet.ahrq.gov/web-mm/discontinued-medications-are-they-really-discontinued"
+   },
+   "summary": "Warfarin was left off a patient's discharge medication list, but a few days after he got home his outpatient pharmacy mailed him warfarin anyway.",
+   "events": [
+    {
+     "event": {
+      "kind": "med_list",
+      "listName": "his home medication review",
+      "items": []
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "prescribed_vs_taken",
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "prescribed_vs_taken",
+       "level": "check",
+       "drug": "warfarin",
+       "title": "warfarin was stopped but is still being delivered",
+       "detail": "Discontinued by Hospital discharge on 2024-03-01 (discontinued in hospital); dispensed by Mail-order pharmacy on 2024-03-05.",
+       "suggestion": "Tell the patient not to take it and ask the pharmacy to cancel the refill.",
+       "rule": "meds.stopped-still-dispensed",
+       "evidence": [
+        {
+         "factId": "mem_0006h",
+         "summary": "Stopped med: warfarin 5 mg daily (prescriber: Hospital discharge; Hospital discharge, 2024-03-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Hospital discharge",
+          "date": "2024-03-01"
+         },
+         "date": "2024-03-01"
+        },
+        {
+         "factId": "mem_0006i",
+         "summary": "Dispensed warfarin by Mail-order pharmacy (Mail-order pharmacy, 2024-03-05)",
+         "source": {
+          "kind": "record",
+          "facility": "Mail-order pharmacy",
+          "date": "2024-03-05"
+         },
+         "date": "2024-03-05"
+        }
+       ]
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C08",
+   "title": "\"She takes a memory medicine\": the missing patch",
+   "kind": "incident",
+   "pattern": "prescribed_vs_taken",
+   "source": {
+    "publisher": "AHRQ PSNet WebM&M",
+    "title": "Medication Reconciliation With a Twist (or Dare We Say, a Patch?)",
+    "url": "https://psnet.ahrq.gov/web-mm/medication-reconciliation-twist-or-dare-we-say-patch"
+   },
+   "summary": "The family said the patient used a \"memory medicine\", but the admission reconciliation list had no dementia drug. The outpatient pharmacy confirmed a weekly cholinesterase-inhibitor patch.",
+   "events": [
+    {
+     "event": {
+      "kind": "med_list",
+      "listName": "the admission medication list",
+      "items": [
+       {
+        "drug": "metoprolol",
+        "dose": "25 mg daily"
+       }
+      ]
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "prescribed_vs_taken",
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "prescribed_vs_taken",
+       "level": "check",
+       "title": "Daughter reports a memory medicine that is not on the admission medication list",
+       "detail": "\"She takes a memory medicine, it is a patch.\" (2023-05-02). Pharmacy records: rivastigmine patch from Outpatient pharmacy (2023-04-25).",
+       "suggestion": "Add it to the list or confirm it was stopped on purpose. Missing a regular medicine can cause withdrawal or a missed dose.",
+       "rule": "meds.omitted",
+       "evidence": [
+        {
+         "factId": "mem_0007f",
+         "summary": "Daughter said: \"She takes a memory medicine, it is a patch.\" (Admission interview, 2023-05-02)",
+         "source": {
+          "kind": "family",
+          "facility": "Admission interview",
+          "date": "2023-05-02"
+         },
+         "verbatim": "She takes a memory medicine, it is a patch.",
+         "date": "2023-05-02"
+        },
+        {
+         "factId": "mem_0007g",
+         "summary": "Dispensed rivastigmine patch by Outpatient pharmacy (Outpatient pharmacy, 2023-04-25)",
+         "source": {
+          "kind": "record",
+          "facility": "Outpatient pharmacy",
+          "date": "2023-04-25"
+         },
+         "date": "2023-04-25"
+        }
+       ]
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C09",
+   "title": "A spiculated lung nodule in the full report, not the summary",
+   "kind": "incident",
+   "pattern": "loose_end",
+   "source": {
+    "publisher": "AHRQ PSNet WebM&M",
+    "title": "Lee CS, Hess CP. The Fluidity of Diagnostic \"Wet Reads\" (2016)",
+    "url": "https://psnet.ahrq.gov/web-mm/fluidity-diagnostic-wet-reads"
+   },
+   "summary": "An ED chest CT was read as negative for dissection. The formal report also described a suspicious 1.2 cm spiculated nodule, but the after-visit summary did not, the patient missed follow-up, and the nodule was noticed months later.",
+   "events": [
+    {
+     "event": {
+      "kind": "review"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "loose_end",
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "loose_end",
+       "level": "check",
+       "title": "Chest CT: follow-up 153 days overdue",
+       "detail": "1.2 cm spiculated nodule, right upper lobe, suspicious for malignancy. Further evaluation recommended (due 2015-04-01). No follow-up appears anywhere in her memory. The result went to Emergency department; her later visits were elsewhere.",
+       "suggestion": "Schedule the recommended follow-up and tell her primary clinic.",
+       "rule": "followup.overdue",
+       "evidence": [
+        {
+         "factId": "mem_0008d",
+         "summary": "Chest CT: 1.2 cm spiculated nodule, right upper lobe, suspicious for malignancy. Recommendation: Further evaluation recommended (Emergency department, 2015-03-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Emergency department",
+          "date": "2015-03-01"
+         },
+         "date": "2015-03-01"
+        }
+       ]
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C10",
+   "title": "Warfarin from one doctor, Bactrim from another",
+   "kind": "evidence",
+   "pattern": "prescriber_clash",
+   "source": {
+    "publisher": "Malone, Horn, Hansten, Reese: warfarin + sulfamethoxazole-trimethoprim decision table; and a cohort of warfarin users given high-risk antibiotics",
+    "title": "Warfarin-Bactrim decision table",
+    "url": "https://zenodo.org/records/1472464/files/Warfarin-Bactrim%20Decision%20Table-V2.pdf",
+    "also": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4116816"
+   },
+   "summary": "Sulfamethoxazole-trimethoprim can strengthen warfarin's effect, raising the INR and bleeding risk. Warfarin users who are prescribed high-risk antibiotics have more serious bleeding.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "Bactrim DS",
+      "prescriber": "Urgent care"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "prescriber_clash",
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "prescriber_clash",
+       "level": "check",
+       "drug": "sulfamethoxazole-trimethoprim",
+       "title": "Bactrim (sulfamethoxazole-trimethoprim) + warfarin: Raises INR and bleeding risk.",
+       "detail": "warfarin was started by Cardiology clinic (2025-01-10). Bactrim (sulfamethoxazole-trimethoprim) is being ordered by Urgent care. Neither list shows the other drug.",
+       "suggestion": "Prescriber decides. Published guidance describes INR monitoring and a warfarin dose review when the two are used together.",
+       "rule": "interaction.cross-prescriber",
+       "knowledge": [
+        "warfarin-tmpsmx-decision-table",
+        "warfarin-antibiotics-cohort"
+       ],
+       "evidence": [
+        {
+         "factId": "mem_0009a",
+         "summary": "Active med: warfarin 5 mg daily (prescriber: Cardiology clinic; Cardiology clinic, 2025-01-10)",
+         "source": {
+          "kind": "record",
+          "facility": "Cardiology clinic",
+          "date": "2025-01-10"
+         },
+         "date": "2025-01-10"
+        }
+       ],
+       "priorReview": []
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "C11",
+   "title": "Vancomycin ordered and processed despite a vancomycin allergy",
+   "kind": "incident",
+   "pattern": "hidden_allergy",
+   "source": {
+    "publisher": "Pennsylvania Patient Safety Advisory, 2008;5(3):75-80",
+    "title": "Medication Errors Associated with Documented Allergies",
+    "url": "https://patientsafety.pa.gov/ADVISORIES/Pages/200809_75.aspx"
+   },
+   "summary": "Among the allergy-related error reports analyzed, a vancomycin order was processed even though the patient had a documented vancomycin allergy. The advisory counts 3,813 allergy-related medication error reports, 61 of which harmed the patient.",
+   "assumptions": "The reaction type is not given in the excerpt we could read, so the reconstruction records it as \"not recorded\".",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "vancomycin 1 g IV q24h"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "hidden_allergy",
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "hidden_allergy",
+       "drug": "vancomycin",
+       "substance": "vancomycin",
+       "relation": "same-drug",
+       "reaction": "unknown",
+       "verification": "documented",
+       "evidence": [
+        {
+         "factId": "mem_000a7",
+         "summary": "Allergy: vancomycin, not recorded (documented; Hospital record, 2007-01-01)",
+         "source": {
+          "kind": "record",
+          "facility": "Hospital record",
+          "date": "2007-01-01"
+         },
+         "date": "2007-01-01"
+        }
+       ],
+       "level": "check",
+       "title": "Vancomycin allergy on record (reaction not recorded): vancomycin",
+       "detail": "The vancomycin entry is documented and the reaction is \"not recorded\". Nobody has recorded what happened.",
+       "suggestion": "Clarify the history now. If treatment is urgent, choose an option that does not wait on the clarification; do not leave the patient without coverage.",
+       "rule": "allergy.same-class.unverified"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "K01",
+   "title": "Control: penicillin anaphylaxis, vancomycin ordered",
+   "kind": "control",
+   "pattern": "none",
+   "summary": "Vancomycin is not a beta-lactam. A penicillin allergy is no reason to stop it.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "vancomycin 1 g IV"
+     },
+     "expect": {
+      "none": true
+     },
+     "warnings": [],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "K02",
+   "title": "Control: no allergies, Zosyn ordered",
+   "kind": "control",
+   "pattern": "none",
+   "summary": "Nothing in memory argues against the order.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "Zosyn 4.5 g IV"
+     },
+     "expect": {
+      "none": true
+     },
+     "warnings": [],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "K03",
+   "title": "Control: \"codeine allergy\" that was nausea, morphine ordered",
+   "kind": "control",
+   "pattern": "clearance",
+   "summary": "Nausea is an intolerance. CARRY should clear the order, not block it.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "morphine 2 mg IV"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "clearance",
+        "level": "clear"
+       }
+      ],
+      "mustNot": [
+       {
+        "level": "stop"
+       },
+       {
+        "level": "check"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "clearance",
+       "drug": "morphine",
+       "substance": "codeine",
+       "relation": "same-class",
+       "reaction": "intolerance",
+       "verification": "reported",
+       "evidence": [
+        {
+         "factId": "mem_000cx",
+         "summary": "Allergy: codeine, nausea (reported; Clinic, 2014-05-02)",
+         "source": {
+          "kind": "record",
+          "facility": "Clinic",
+          "date": "2014-05-02"
+         },
+         "date": "2014-05-02"
+        }
+       ],
+       "level": "clear",
+       "title": "Listed \"codeine\" allergy is an intolerance",
+       "detail": "The recorded reaction (nausea) is a side effect / intolerance, not an allergy. It is not a reason to withhold morphine.",
+       "suggestion": "Proceed if clinically indicated; manage the side effect (for example an antiemetic for nausea). Consider relabeling the entry as an intolerance.",
+       "rule": "allergy.intolerance"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  },
+  {
+   "id": "K04",
+   "title": "Control: penicillin label contradicted by later amoxicillin",
+   "kind": "control",
+   "pattern": "clearance",
+   "summary": "A childhood \"penicillin allergy\" label, then amoxicillin given in 2019 without a reaction. Her own history clears the label.",
+   "events": [
+    {
+     "event": {
+      "kind": "order",
+      "drug": "amoxicillin 500 mg PO"
+     },
+     "expect": {
+      "must": [
+       {
+        "type": "clearance",
+        "level": "clear"
+       }
+      ],
+      "mustNot": [
+       {
+        "level": "stop"
+       }
+      ]
+     },
+     "warnings": [
+      {
+       "id": "w1",
+       "type": "clearance",
+       "drug": "amoxicillin",
+       "substance": "penicillin",
+       "relation": "same-class",
+       "reaction": "unknown",
+       "verification": "reported",
+       "evidence": [
+        {
+         "factId": "mem_000du",
+         "summary": "Allergy: penicillin, rash as a child, unclear (reported; Intake, 2010-01-01)",
+         "source": {
+          "kind": "patient",
+          "facility": "Intake",
+          "date": "2010-01-01"
+         },
+         "date": "2010-01-01"
+        },
+        {
+         "factId": "mem_000dv",
+         "summary": "Given amoxicillin: tolerated (Urgent care, 2019-06-12)",
+         "source": {
+          "kind": "record",
+          "facility": "Urgent care",
+          "date": "2019-06-12"
+         },
+         "date": "2019-06-12"
+        }
+       ],
+       "level": "clear",
+       "title": "penicillin label contradicted by her own history",
+       "detail": "The penicillin label (reaction not recorded, reported) predates amoxicillin given on 2019-06-12 without a reaction.",
+       "suggestion": "The label is likely wrong. Do not delay indicated treatment because of it; consider removing or relabeling it.",
+       "rule": "allergy.tolerance"
+      }
+     ],
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "pass": true,
+   "falseBlocks": 0
+  }
+ ]
+}

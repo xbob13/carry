@@ -1,0 +1,52 @@
+{
+ "steps": 22,
+ "warnings": {
+  "stop": 1,
+  "check": 4,
+  "headsup": 2,
+  "clear": 1
+ },
+ "types": [
+  "prescriber_clash",
+  "hidden_allergy",
+  "clearance",
+  "doesnt_fit",
+  "prescribed_vs_taken",
+  "slow_drift",
+  "loose_end"
+ ],
+ "access": {
+  "granted": 16,
+  "denied": 2,
+  "narrowed": 1
+ },
+ "tokens": {
+  "baseline": 18479,
+  "carry": 936,
+  "calls": 8
+ },
+ "datapacks": {
+  "core": {
+   "name": "carry-rosa-core",
+   "backend": "local",
+   "memories": 24,
+   "knowledge": 2,
+   "calls": 49
+  },
+  "sensitive": {
+   "name": "carry-rosa-sensitive",
+   "backend": "local",
+   "memories": 1,
+   "knowledge": 0,
+   "calls": 1
+  },
+  "shared": {
+   "name": "carry-shared-knowledge",
+   "backend": "local",
+   "memories": 0,
+   "knowledge": 29,
+   "calls": 36
+  }
+ },
+ "traceSteps": 57
+}

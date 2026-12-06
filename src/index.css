@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 26% 6%;
+    --foreground: 40 22% 93%;
+    --card: 222 22% 9%;
+    --card-foreground: 40 22% 93%;
+    --popover: 222 24% 8%;
+    --popover-foreground: 40 22% 93%;
+    --primary: 33 92% 58%;
+    --primary-foreground: 222 30% 8%;
+    --secondary: 222 18% 14%;
+    --secondary-foreground: 40 22% 93%;
+    --muted: 222 16% 14%;
+    --muted-foreground: 220 12% 62%;
+    --accent: 222 18% 16%;
+    --accent-foreground: 40 22% 93%;
+    --destructive: 356 66% 56%;
+    --destructive-foreground: 40 22% 96%;
+    --border: 222 14% 18%;
+    --input: 222 14% 20%;
+    --ring: 33 92% 58%;
+    --mint: 158 52% 56%;
+    --violet: 262 60% 68%;
+    --rose: 356 70% 66%;
+    --amber: 45 95% 60%;
+    --chart-1: 33 92% 58%;
+    --chart-2: 158 52% 56%;
+    --chart-3: 262 60% 68%;
+    --chart-4: 356 70% 66%;
+    --chart-5: 200 60% 60%;
+    --radius: 0.85rem;
+    --font-heading: 'Instrument Serif', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 222 24% 7%;
+    --sidebar-foreground: 220 12% 70%;
+    --sidebar-primary: 33 92% 58%;
+    --sidebar-primary-foreground: 222 30% 8%;
+    --sidebar-accent: 222 18% 14%;
+    --sidebar-accent-foreground: 40 22% 93%;
+    --sidebar-border: 222 14% 18%;
+    --sidebar-ring: 33 92% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+}
+
+@layer utilities {
+  .hairline {
+    @apply border-border/60;
+  }
+  .micro {
+    @apply font-mono text-[10px] uppercase tracking-[0.26em] text-muted-foreground;
+  }
+  .prose-note {
+    @apply whitespace-pre-wrap text-[15px] leading-[1.75] text-foreground/85;
+  }
+
+}
+
+/* Slim, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+/* Warning levels (plain CSS so the class names can be built at runtime) */
+.lvl-stop { border-color: hsl(var(--rose) / 0.5); background: hsl(var(--rose) / 0.1); color: hsl(var(--rose)); }
+.lvl-check { border-color: hsl(var(--primary) / 0.5); background: hsl(var(--primary) / 0.1); color: hsl(var(--primary)); }
+.lvl-headsup { border-color: hsl(var(--amber) / 0.5); background: hsl(var(--amber) / 0.1); color: hsl(var(--amber)); }
+.lvl-clear { border-color: hsl(var(--mint) / 0.5); background: hsl(var(--mint) / 0.1); color: hsl(var(--mint)); }
