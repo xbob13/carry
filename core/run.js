@@ -2,9 +2,9 @@
 
 import { createSystem, seedSharedKnowledge } from './system.js';
 
-export async function runStory(story, { datapacks, onStep } = {}) {
+export async function runStory(story, { datapacks, onStep, seed = true } = {}) {
   const sys = createSystem({ patient: story.patient, start: story.start, datapacks });
-  await seedSharedKnowledge(sys.dp.shared);
+  if (seed) await seedSharedKnowledge(sys.dp.shared);
   const results = [];
   for (const step of story.steps) {
     sys.clock.set(step.at);

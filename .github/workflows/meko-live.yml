@@ -1,0 +1,50 @@
+name: Run on real Meko
+
+# Runs `npm run meko:check` and `npm run meko:live` on GitHub's machines and
+# commits the recorded run (public/data/live-run.json), which the demo site
+# then shows under "Meko memory → Recorded on Meko".
+# Needs one repository secret: MEKO_API_KEY (Settings → Secrets and variables → Actions).
+# The three datapacks are found by name: carry-rosa-core, carry-rosa-sensitive, carry-shared-knowledge.
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_seed:
+        description: 'Shared knowledge datapack already loaded (skip seeding)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check Meko wiring
+        env:
+          MEKO_API_KEY: ${{ secrets.MEKO_API_KEY }}
+        run: npm run meko:check
+      - name: Run the Rosa story on Meko
+        env:
+          MEKO_API_KEY: ${{ secrets.MEKO_API_KEY }}
+        run: node scripts/live-meko.mjs ${{ inputs.skip_seed && '--skip-seed' || '' }}
+      - name: Commit the recorded run
+        run: |
+          git config user.name "carry-bot"
+          git config user.email "carry-bot@users.noreply.github.com"
+          git add public/data/live-run.json
+          git commit -m "Record live Meko run" || echo "nothing to commit"
+          git push
+      - name: Redeploy the demo site with the recording
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

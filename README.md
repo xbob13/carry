@@ -116,6 +116,10 @@ npm run dev         # demo site at http://localhost:5173
 
 ### On real Meko
 
+**Easiest (no local setup):** create the free Meko account and the three datapacks below, add your Meko API key as a repository secret named `MEKO_API_KEY` (Settings → Secrets and variables → Actions), then run **Actions → Run on real Meko → Run workflow**. GitHub's machines run the check and the story, commit the recording, and redeploy the demo site.
+
+**Or locally:**
+
 1. Sign up at [cloud.mekodata.ai](https://cloud.mekodata.ai), create an API key, and create three datapacks: `carry-rosa-core`, `carry-rosa-sensitive`, `carry-shared-knowledge`.
 2. `cp .env.example .env` and set `MEKO_API_KEY`.
 3. `npm run meko:check`: connects, confirms every tool CARRY uses is offered, finds the datapacks, and round-trips a canary fact to prove metadata survives. It prints the datapack ids for `.env`.

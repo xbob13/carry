@@ -6,6 +6,7 @@
 // one canary fact to the core datapack and reads it back by id to confirm
 // that CARRY's structured metadata survives the round trip. The canary is
 // deleted afterwards.
+import './env.mjs';
 import { MekoClient, MEKO_DEFAULT_URL } from '../core/memory/meko.js';
 
 const need = ['memory_add', 'memory_search', 'memory_get_all', 'memory_get_by_id', 'memory_promote', 'context_search', 'knowledgebase_search', 'conversation_create', 'conversation_add_message', 'datapack_search'];

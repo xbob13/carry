@@ -15,8 +15,8 @@
     "replay": "node scripts/replay.mjs",
     "story": "node scripts/story.mjs",
     "tokens": "node scripts/tokens.mjs",
-    "meko:check": "node --env-file=.env scripts/meko-check.mjs",
-    "meko:live": "node --env-file=.env scripts/live-meko.mjs"
+    "meko:check": "node scripts/meko-check.mjs",
+    "meko:live": "node scripts/live-meko.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
