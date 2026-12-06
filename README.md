@@ -39,7 +39,7 @@ Every warning pattern mirrors a **published case**. The library rebuilds each on
 | False hard stops | **0** |
 | Replay events passed | **17 / 17** |
 
-Sources include AHRQ PSNet case studies (including a sepsis death where an *unclear* penicillin label delayed treatment, where CARRY must **not** block), a Royal College of Pathologists write-up of exactly the Zosyn failure, ISMP Canada, the Pennsylvania Patient Safety Advisory, a Maryland safety alert and a university teaching case. See **[docs/CASES.md](docs/CASES.md)**. Summaries are in our own words, with links to the originals.
+Sources include AHRQ PSNet case studies (including a sepsis death where an *unclear* penicillin label delayed treatment, where CARRY must **not** block), a Royal College of Pathologists write-up of the same piperacillin-tazobactam (Zosyn) failure, ISMP Canada, the Pennsylvania Patient Safety Advisory, a Maryland safety alert and a university teaching case. See **[docs/CASES.md](docs/CASES.md)**. Summaries are in our own words, with links to the originals.
 
 ## Eight warnings that need memory
 
